@@ -513,6 +513,24 @@
   display: inline-block;
   animation: desk-letter 0.5s both;
 }
+.desk-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font: 500 clamp(10px, 1vw, 12px) / 1 var(--desk-mono), monospace;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--desk-pink);
+  text-shadow: none;
+  animation: desk-letter 0.6s 0.7s both;
+}
+.desk-role::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
 @keyframes desk-letter {
   from {
     opacity: 0;
@@ -769,7 +787,8 @@
   background: var(--desk-pink);
   color: var(--desk-bg);
 }
-body:has(.train[open]) .desk-name span {
+body:has(.train[open]) .desk-name span,
+body:has(.train[open]) .desk-role {
   animation-play-state: paused;
 }
 html.room-on .studio-mark {
@@ -805,6 +824,7 @@ html.room-on .studio-resume {
 }
 @media (prefers-reduced-motion: reduce) {
   .desk-name span,
+  .desk-role,
   .desk-panel {
     animation: none;
   }

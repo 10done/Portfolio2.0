@@ -219,6 +219,7 @@ export default function DeskRoom() {
                 {letter === " " ? " " : letter}
               </span>
             ))}
+            <small className="desk-role">AI Engineer</small>
           </p>
           {hover && !view && (
             <p className="desk-label">
