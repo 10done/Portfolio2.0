@@ -3,6 +3,7 @@ export interface Experience {
   company: string;
   link?: string;
   role: string;
+  tagline?: string;
   type: "fulltime" | "intern" | "contract" | "founder";
   location: string;
   duration: string;
@@ -22,6 +23,7 @@ export const experiences: Experience[] = [
     company: "Plate8",
     link: "https://plate8.io",
     role: "Founder",
+    tagline: "The autopilot for your restaurant back office.",
     type: "founder",
     location: "India",
     duration: "May 2026 – Present",

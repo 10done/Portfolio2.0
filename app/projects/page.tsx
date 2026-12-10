@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Projects() {
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div className="min-h-screen bg-[#161715] pt-20 pb-16">
       <ProjectsSectionFull />
     </div>
   );
