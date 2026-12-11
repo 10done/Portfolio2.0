@@ -10,13 +10,14 @@
     if (!t && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
     if (t === "dark" || t === "multi") document.documentElement.classList.add(t);
   } catch (e) {}
+  try { if (sessionStorage.getItem("trained") === "1") document.documentElement.classList.add("trained"); } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:0 0% 100%;--fg:0 0% 8%;--muted:0 0% 96%;--mfg:0 0% 45%;--border:0 0% 89%;--hot:8 85% 52%;--card:0 0% 100%;--gold:42 80% 52%}
-.dark{color-scheme:dark;--bg:0 0% 6%;--fg:0 0% 94%;--muted:0 0% 12%;--mfg:0 0% 60%;--border:0 0% 18%;--hot:8 90% 58%;--card:0 0% 8%}
+:root{--bg:340 60% 98%;--fg:232 45% 18%;--muted:335 55% 95%;--mfg:232 14% 45%;--border:332 30% 88%;--hot:338 85% 60%;--card:0 0% 100%;--gold:42 80% 52%;--blue:218 100% 70%}
+.dark{color-scheme:dark;--bg:232 44% 10%;--fg:42 55% 90%;--muted:232 36% 17%;--mfg:232 16% 68%;--border:232 26% 24%;--hot:340 100% 74%;--card:232 42% 13%}
 .multi{--bg:40 100% 97%;--fg:255 50% 14%;--muted:40 70% 91%;--mfg:255 18% 45%;--border:30 45% 82%;--hot:330 85% 55%;--card:40 100% 97%}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -29,6 +30,32 @@ img{display:block;max-width:100%}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0}
 .dim{color:hsl(var(--mfg))}
 .hot{color:hsl(var(--hot))}
+
+/* training loader */
+.train{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:hsl(var(--bg));transition:opacity .5s,visibility .5s}
+.train.gone{opacity:0;visibility:hidden}
+.trained .train{display:none}
+html.training body{overflow:hidden}
+.train-in{width:min(560px,100%);display:grid;gap:18px}
+.train-head{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid hsl(var(--border));color:hsl(var(--mfg))}
+.train-head span:last-child{color:hsl(var(--hot))}
+.train h2{font-family:"Inter Tight";font-weight:300;letter-spacing:-.03em;font-size:clamp(34px,7vw,52px);line-height:1}
+.train h2 i{font-family:"Instrument Serif";color:hsl(var(--hot))}
+.train-stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid hsl(var(--border))}
+.train-stats div{padding:12px 10px;border-right:1px solid hsl(var(--border))}
+.train-stats div:last-child{border:0}
+.train-stats dt{font-size:9.5px;color:hsl(var(--mfg))}
+.train-stats dd{margin-top:6px;font-family:"Inter Tight";font-size:18px;font-variant-numeric:tabular-nums}
+.train-chart{width:100%;height:76px;border:1px solid hsl(var(--border))}
+.train-chart path{fill:none;stroke:hsl(var(--hot));stroke-width:1.5;vector-effect:non-scaling-stroke}
+.train-bar{height:3px;background:hsl(var(--border));overflow:hidden}
+.train-bar span{display:block;height:100%;background:linear-gradient(90deg,hsl(var(--blue)),hsl(var(--hot)));transform-origin:left;transform:scaleX(0)}
+.train-log{color:hsl(var(--mfg))}
+.train-actions{display:flex;gap:10px;flex-wrap:wrap}
+.train-actions button{min-height:44px;padding:0 18px;border:1px solid hsl(var(--fg));background:none;color:hsl(var(--fg));cursor:pointer;font:inherit}
+.train-actions button:first-child{background:hsl(var(--fg));color:hsl(var(--bg))}
+.train-actions button:disabled{opacity:.35;cursor:default}
+@media (max-width:860px){.train-stats{grid-template-columns:repeat(3,1fr)}.train-stats div:nth-child(3){border-right:0}.train-stats div:nth-child(-n+3){border-bottom:1px solid hsl(var(--border))}}
 
 /* page frame */
 .frame{position:fixed;inset:0 16px;border-left:1px solid hsl(var(--border));border-right:1px solid hsl(var(--border));pointer-events:none;z-index:0}
@@ -71,8 +98,18 @@ section{padding:72px 0}
 .plate:hover{transform:rotate(25deg) scale(1.05)}
 
 /* 3D desk */
-.desk{position:relative;aspect-ratio:16/9;border:1px solid hsl(var(--border));background:radial-gradient(ellipse at 50% 40%,hsl(var(--muted)) 0%,hsl(var(--bg)) 70%);cursor:grab;touch-action:pan-y;overflow:hidden}
+.desk{position:relative;aspect-ratio:16/9;border:1px solid hsl(var(--border));background:radial-gradient(ellipse at 50% 40%,hsl(var(--muted)) 0%,hsl(var(--bg)) 70%);touch-action:pan-y;overflow:hidden}
 .desk canvas{display:block;width:100%;height:100%}
+#desk{height:520vh;padding-bottom:0}.tour{position:sticky;top:max(64px,calc(50vh - 340px))}
+.deskbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,hsl(var(--blue)),hsl(var(--hot)));transform:scaleX(0);transform-origin:left}
+.dpanel{position:absolute;top:16px;right:16px;bottom:16px;width:min(340px,42%);background:hsl(var(--card)/.94);backdrop-filter:blur(8px);border:1px solid hsl(var(--border));padding:20px;overflow:auto;transform:translateX(calc(100% + 24px));opacity:0;transition:transform .6s cubic-bezier(.2,.9,.2,1),opacity .4s;cursor:default}
+.dpanel.on{transform:none;opacity:1}
+.dpanel h3{font-family:"Inter Tight";font-weight:300;font-size:26px;letter-spacing:-.02em;line-height:1.1;margin:6px 0 12px}
+.dpanel p{font-size:14px;line-height:1.6}
+.dpanel ul{margin-top:14px}
+.dpanel li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid hsl(var(--border));font-size:13px}
+.dpanel li span:last-child{color:hsl(var(--mfg));font-family:"IBM Plex Mono";font-size:10px;text-transform:uppercase;white-space:nowrap}
+.dpanel .go{display:inline-block;margin-top:18px;border-bottom:1px solid hsl(var(--hot));color:hsl(var(--hot));font-size:11px}
 .desktip{position:absolute;pointer-events:none;background:hsl(var(--fg));color:hsl(var(--bg));padding:4px 8px;font-size:10px;white-space:nowrap}
 
 /* memory game */
@@ -204,7 +241,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
   .hero,.two,.feature{grid-template-columns:1fr}
   .hero .polaroid{max-width:220px;margin:0 auto}
   .card{padding:40px 20px 28px}.plate{width:80px;right:-6px;top:-34px}
-  .desk{aspect-ratio:4/5}.mem{grid-template-columns:repeat(4,1fr);gap:6px}.mc .front b{font-size:20px}.mc .front p{font-size:12px}.mc .front img{width:28px;height:28px}.mc>span{padding:8px}.mc .front img{display:none}
+  .desk{aspect-ratio:4/5}.dpanel{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:52%;transform:translateY(calc(100% + 24px))}.mem{grid-template-columns:repeat(4,1fr);gap:6px}.mc .front b{font-size:20px}.mc .front p{font-size:12px}.mc .front img{width:28px;height:28px}.mc>span{padding:8px}.mc .front img{display:none}
   .logos{grid-template-columns:repeat(3,1fr)}
   .stats,.flex{grid-template-columns:repeat(2,1fr)}.stats>div{border-bottom:1px solid hsl(var(--border))}
   .stats b{font-size:38px}.cells{grid-template-columns:1fr 1fr}
@@ -216,6 +253,23 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
 </style>
 </head>
 <body>
+<div class="train" id="train" role="dialog" aria-modal="true" aria-labelledby="train-title">
+  <div class="train-in">
+    <header class="train-head mono"><span>anubhav_tandon.model</span><span id="tstate">training</span></header>
+    <h2 id="train-title">Training <i>model</i>…</h2>
+    <dl class="train-stats mono">
+      <div><dt>Epoch</dt><dd id="tep">01/12</dd></div>
+      <div><dt>Loss</dt><dd id="tloss">2.3800</dd></div>
+      <div><dt>Accuracy</dt><dd id="tacc">0.0%</dd></div>
+      <div><dt>Tokens/s</dt><dd id="ttok">1,840</dd></div>
+      <div><dt>GPU</dt><dd id="tgpu">91%</dd></div>
+    </dl>
+    <svg class="train-chart" viewBox="0 0 188 60" preserveAspectRatio="none" aria-hidden="true"><path id="tpath"/></svg>
+    <div class="train-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><span id="tbar"></span></div>
+    <p class="train-log mono" id="tlog" aria-live="polite">&gt; step 0 / 4800</p>
+    <div class="train-actions mono"><button id="tsound" disabled>Enter with sound</button><button id="tquiet" disabled>Enter silently</button></div>
+  </div>
+</div>
 <div class="frame"></div>
 
 <header class="top">
@@ -241,7 +295,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
     <svg class="plate" viewBox="0 0 120 120" role="button" aria-label="Spin the plate" id="plate">
       <circle cx="60" cy="60" r="54" fill="#f5f1e8" stroke="#d9d2c2" stroke-width="2"/>
       <circle cx="60" cy="60" r="38" fill="none" stroke="#d9d2c2" stroke-width="1.5"/>
-      <text x="60" y="76" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="48" fill="hsl(8 85% 52%)">8</text>
+      <text x="60" y="76" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="48" fill="#ff7aa8">8</text>
     </svg>
     <p class="mono dim"><span class="dot"></span>Founder @ Plate8 · AI Engineer · IIT Jodhpur CSE</p>
     <h1 class="disp"><span class="dim">Anubhav Tandon is an</span>AI engineer who <span class="rot" id="rot">builds agents that ask before they act.</span></h1>
@@ -261,9 +315,11 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
 <!-- BOARD -->
 <!-- DESK -->
 <section id="desk">
+  <div class="tour">
   <p class="kicker mono">His desk, in 3D</p>
-  <div class="desk" id="desk3d"><span class="desktip mono" id="desktip" hidden></span></div>
-  <div class="capbar mono"><span class="dim">Drag to look around · Click a thing</span></div>
+  <div class="desk" id="desk3d"><span class="desktip mono" id="desktip" hidden></span><aside class="dpanel" id="dpanel" aria-live="polite"><div id="dpbody"></div></aside><i class="deskbar" id="deskbar"></i></div>
+  <div class="capbar mono"><span class="dim" id="deskhint">Scroll to walk around the desk</span><span class="dim">Scroll ↓</span></div>
+  </div>
 </section>
 
 <section id="game">
@@ -530,6 +586,37 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
     (function step(t){const k=Math.min(1,(t-t0)/1200),v=to*(1-Math.pow(1-k,3));c.textContent=(c.dataset.pre||"")+v.toFixed(d)+(c.dataset.suf||"");if(k<1)requestAnimationFrame(step)})(t0)});
   io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+<script>
+// GPU training loader: display-only numbers computed from load progress.
+(function(){
+  const box=document.getElementById("train"), $=id=>document.getElementById(id);
+  let seen=false;try{seen=sessionStorage.getItem("trained")==="1"}catch(e){}
+  if(seen){box.remove();return}
+  document.documentElement.classList.add("training");
+  const t0=performance.now(), min=1600, hist=[];let loaded=document.readyState==="complete";
+  addEventListener("load",()=>loaded=true);
+  function stats(p,k){const n=Math.sin(k*1.7)*.03+Math.sin(k*4.1)*.015,loss=2.31*Math.exp(-3.4*p)+.07+n*(1-p);
+    return{ep:Math.min(12,Math.floor(p*12)+1),loss,acc:Math.min(99.2,100*(1-loss/2.45)),tok:Math.round(1840+Math.sin(k*.9)*160+p*320),gpu:Math.round(91+Math.sin(k*2.3)*6)}}
+  let last=0;
+  (function step(now){
+    const time=Math.min(1,(now-t0)/min), p=now-t0>8000?1:loaded?time:Math.min(time,.92);
+    if(now-last>40){last=now;const s=stats(p,now/1000);hist.push(s.loss);if(hist.length>48)hist.shift();
+      $("tep").textContent=String(s.ep).padStart(2,"0")+"/12";$("tloss").textContent=s.loss.toFixed(4);$("tacc").textContent=s.acc.toFixed(1)+"%";
+      $("ttok").textContent=s.tok.toLocaleString("en-US");$("tgpu").textContent=(p>=1?12:s.gpu)+"%";
+      $("tpath").setAttribute("d",hist.map((l,i)=>(i?"L":"M")+i*4+","+(60-l/2.45*56)).join(" "));
+      $("tbar").style.transform="scaleX("+p+")";$("tlog").textContent="> step "+Math.round(p*4800)+" / 4800"}
+    if(p<1)return requestAnimationFrame(step);
+    $("tstate").textContent="ready";$("train-title").innerHTML="Model <i>ready</i>.";$("tlog").textContent="> weights loaded · portfolio calibrated";
+    $("tsound").disabled=$("tquiet").disabled=false;$("tsound").focus();
+  })(t0);
+  function tone(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain(),s=a.currentTime;
+    o.frequency.setValueAtTime(330,s);o.frequency.setValueAtTime(495,s+.09);g.gain.setValueAtTime(.045,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);
+    o.connect(g).connect(a.destination);o.onended=()=>a.close();o.start(s);o.stop(s+.25)}catch(e){}}
+  function enter(sound){if(sound)tone();try{sessionStorage.setItem("trained","1")}catch(e){}
+    document.documentElement.classList.remove("training");box.classList.add("gone");setTimeout(()=>box.remove(),600)}
+  $("tsound").onclick=()=>enter(true);$("tquiet").onclick=()=>enter(false);
+})();
 </script>
 <script type="module" src="/draft/desk3d.js"></script>
 </body>
