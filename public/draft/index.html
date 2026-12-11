@@ -204,7 +204,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
   .hero,.two,.feature{grid-template-columns:1fr}
   .hero .polaroid{max-width:220px;margin:0 auto}
   .card{padding:40px 20px 28px}.plate{width:80px;right:-6px;top:-34px}
-  .desk{aspect-ratio:4/5}.mem{grid-template-columns:repeat(4,1fr);gap:6px}.mc .front b{font-size:20px}.mc .front p{font-size:12px}.mc .front img{width:28px;height:28px}.mc>span{padding:8px}
+  .desk{aspect-ratio:4/5}.mem{grid-template-columns:repeat(4,1fr);gap:6px}.mc .front b{font-size:20px}.mc .front p{font-size:12px}.mc .front img{width:28px;height:28px}.mc>span{padding:8px}.mc .front img{display:none}
   .logos{grid-template-columns:repeat(3,1fr)}
   .stats,.flex{grid-template-columns:repeat(2,1fr)}.stats>div{border-bottom:1px solid hsl(var(--border))}
   .stats b{font-size:38px}.cells{grid-template-columns:1fr 1fr}
@@ -236,7 +236,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
 <main>
 <!-- HERO -->
 <section class="hero">
-  <figure class="polaroid"><img src="../photos/anubhav-outdoors.webp" alt="Anubhav Tandon"><figcaption class="mono">Chandigarh · 2026</figcaption></figure>
+  <figure class="polaroid"><img src="/photos/anubhav-outdoors.webp" alt="Anubhav Tandon"><figcaption class="mono">Chandigarh · 2026</figcaption></figure>
   <div class="card">
     <svg class="plate" viewBox="0 0 120 120" role="button" aria-label="Spin the plate" id="plate">
       <circle cx="60" cy="60" r="54" fill="#f5f1e8" stroke="#d9d2c2" stroke-width="2"/>
@@ -263,7 +263,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
 <section id="desk">
   <p class="kicker mono">His desk, in 3D</p>
   <div class="desk" id="desk3d"><span class="desktip mono" id="desktip" hidden></span></div>
-  <div class="capbar mono"><span class="dim">Drag to look around · Click a thing</span><span class="hot">Built with Three.js</span></div>
+  <div class="capbar mono"><span class="dim">Drag to look around · Click a thing</span></div>
 </section>
 
 <section id="game">
@@ -280,17 +280,17 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
 <section>
   <p class="kicker mono">Where he's shipped code</p>
   <ul class="logos mono reveal">
-    <li><span class="ic"><img src="logos/walter.png" alt=""></span>Plate8</li>
-    <li><span class="ic"><img src="../company/skyportal_ai_logo.jpeg" alt=""></span>Skyportal.ai</li>
-    <li><span class="ic pad"><img src="logos/oblivus.png" alt=""></span>Oblivus Cloud</li>
-    <li><span class="ic pad"><img src="../company/open-science-labs-logo.png" alt=""></span>Open Science Labs</li>
-    <li><span class="ic pad"><img src="logos/iitj.png" alt=""></span>IIT Jodhpur</li>
-    <li><span class="ic"><img src="logos/gh-dlang.png" alt=""></span>DMD compiler</li>
-    <li><span class="ic"><img src="logos/gh-Flagsmith.png" alt=""></span>Flagsmith</li>
-    <li><span class="ic"><img src="logos/gh-asyncapi.png" alt=""></span>AsyncAPI</li>
-    <li><span class="ic"><img src="logos/gh-livekit.png" alt=""></span>LiveKit</li>
-    <li><span class="ic pad"><img src="logos/codeforces.svg" alt=""></span>Codeforces</li>
-    <li><span class="ic pad"><img src="logos/leetcode.svg" alt=""></span>LeetCode</li>
+    <li><span class="ic"><img src="/draft/logos/walter.png" alt=""></span>Plate8</li>
+    <li><span class="ic"><img src="/company/skyportal_ai_logo.jpeg" alt=""></span>Skyportal.ai</li>
+    <li><span class="ic pad"><img src="/draft/logos/oblivus.png" alt=""></span>Oblivus Cloud</li>
+    <li><span class="ic pad"><img src="/company/open-science-labs-logo.png" alt=""></span>Open Science Labs</li>
+    <li><span class="ic pad"><img src="/draft/logos/iitj.png" alt=""></span>IIT Jodhpur</li>
+    <li><span class="ic"><img src="/draft/logos/gh-dlang.png" alt=""></span>DMD compiler</li>
+    <li><span class="ic"><img src="/draft/logos/gh-Flagsmith.png" alt=""></span>Flagsmith</li>
+    <li><span class="ic"><img src="/draft/logos/gh-asyncapi.png" alt=""></span>AsyncAPI</li>
+    <li><span class="ic"><img src="/draft/logos/gh-livekit.png" alt=""></span>LiveKit</li>
+    <li><span class="ic pad"><img src="/draft/logos/codeforces.svg" alt=""></span>Codeforces</li>
+    <li><span class="ic pad"><img src="/draft/logos/leetcode.svg" alt=""></span>LeetCode</li>
     <li><span class="ic next" style="background:none;box-shadow:none;border:1px dashed hsl(var(--mfg));color:hsl(var(--mfg));font-size:22px">+</span>You next?</li>
   </ul>
   <div class="stats mono dim reveal" style="margin-top:72px">
@@ -307,7 +307,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
     <h2 class="h2 disp"><span class="dim">Jobs.</span>Where he shipped.</h2>
     <div style="margin-top:28px">
       <article class="job reveal open">
-        <span class="mark"><img src="../company/plate8.svg" alt=""></span>
+        <span class="mark"><img src="/company/plate8.svg" alt=""></span>
         <div>
           <div class="row"><a class="name" href="https://plate8.io">Plate8 <sup>↗</sup></a><span class="mono dim" style="font-size:10px">Now</span></div>
           <p class="role mono">Founder · India</p>
@@ -323,7 +323,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
         </div>
       </article>
       <article class="job reveal">
-        <span class="mark"><img src="../company/skyportal_ai_logo.jpeg" alt=""></span>
+        <span class="mark"><img src="/company/skyportal_ai_logo.jpeg" alt=""></span>
         <div>
           <div class="row"><span class="name">Skyportal.ai &amp; Oblivus Cloud</span><span class="mono dim" style="font-size:10px">Jul 2025 – Sep 2026</span></div>
           <p class="role mono">Software Engineer · Los Angeles · Remote</p>
@@ -339,7 +339,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
         </div>
       </article>
       <article class="job reveal">
-        <span class="mark"><img src="../company/open-science-labs-logo.png" alt=""></span>
+        <span class="mark"><img src="/company/open-science-labs-logo.png" alt=""></span>
         <div>
           <div class="row"><span class="name">Open Science Labs</span><span class="mono dim" style="font-size:10px">May – Jul 2025</span></div>
           <p class="role mono">Software Development Intern · Remote</p>
@@ -355,7 +355,7 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
       <div class="bcard reveal">
         <div class="bar mono"><span><span class="dot" style="background:hsl(var(--hot))"></span><span class="hot">Building</span> <span class="dim">| Plate8</span></span><span class="dim">May 2026 – now</span></div>
         <div class="in">
-          <div class="head"><span class="mark"><img src="../company/plate8.svg" alt=""></span><div><a class="name" href="https://plate8.io">Plate8 <sup>↗</sup></a><p class="role mono">Founder</p></div></div>
+          <div class="head"><span class="mark"><img src="/company/plate8.svg" alt=""></span><div><a class="name" href="https://plate8.io">Plate8 <sup>↗</sup></a><p class="role mono">Founder</p></div></div>
           <p class="big">The conversational AI back-of-house agent for independent restaurants and small chains that bill on a POS.</p>
           <div class="kv mono">
             <div><span>32</span><span>Role-scoped agent tools</span></div>
@@ -368,17 +368,17 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
         </div>
       </div>
       <div class="bcard reveal"><div class="in">
-        <div class="head"><span class="mark">D</span><div><a class="name" href="https://github.com/dlang/dmd/pulls">DMD <sup>↗</sup></a><p class="role mono">D language compiler</p></div></div>
+        <div class="head"><span class="mark"><img src="/draft/logos/gh-dlang.png" alt=""></span><div><a class="name" href="https://github.com/dlang/dmd/pulls">DMD <sup>↗</sup></a><p class="role mono">D language compiler</p></div></div>
         <p class="lead">Made the compiler detect a ref that escapes through a closure. Fixed a 16-bit left shift that used 32-bit flags.</p>
         <div class="tags soft mono"><span>Compilers</span><span>Open source</span></div>
       </div></div>
       <div class="bcard reveal"><div class="in">
-        <div class="head"><span class="mark">F</span><div><a class="name" href="https://github.com/Flagsmith/flagsmith/pulls">Flagsmith <sup>↗</sup></a><p class="role mono">Feature-flag platform</p></div></div>
+        <div class="head"><span class="mark"><img src="/draft/logos/gh-Flagsmith.png" alt=""></span><div><a class="name" href="https://github.com/Flagsmith/flagsmith/pulls">Flagsmith <sup>↗</sup></a><p class="role mono">Feature-flag platform</p></div></div>
         <p class="lead">Project-scoped custom fields for admins, and multivariate diffs between environments.</p>
         <div class="tags soft mono"><span>Python</span><span>Open source</span></div>
       </div></div>
       <div class="bcard reveal"><div class="in">
-        <div class="head"><span class="mark">A</span><div><a class="name" href="https://github.com/asyncapi/generator/pulls">AsyncAPI Generator <sup>↗</sup></a><p class="role mono">Code generator</p></div></div>
+        <div class="head"><span class="mark"><img src="/draft/logos/gh-asyncapi.png" alt=""></span><div><a class="name" href="https://github.com/asyncapi/generator/pulls">AsyncAPI Generator <sup>↗</sup></a><p class="role mono">Code generator</p></div></div>
         <p class="lead">Outgoing processors for the JS WebSocket client, and Dart send methods from AsyncAPI operations.</p>
         <div class="tags soft mono"><span>JavaScript</span><span>Dart</span></div>
       </div></div>
@@ -404,11 +404,11 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
   <p class="kicker mono">The demo</p>
   <div class="feature">
     <div class="reveal">
-      <a href="https://www.plate8.io/" style="display:block;border:1px solid hsl(var(--border))"><img src="walter-demo.png" alt="Walter answering an owner in the Plate8 app: food cost this week is 36.4%"></a>
+      <a href="https://www.plate8.io/" style="display:block;border:1px solid hsl(var(--border))"><img src="/draft/walter-demo.png" alt="Walter answering an owner in the Plate8 app: food cost this week is 36.4%"></a>
       <div class="capbar mono"><span class="dim">Walter · Plate8 app</span><span class="hot">Live at plate8.io</span></div>
     </div>
     <div class="reveal">
-      <figure class="polaroid"><img src="../photos/anubhav-garden.jpg" alt="Anubhav under a lamp in a garden"><figcaption class="mono">Him, off the clock</figcaption></figure>
+      <figure class="polaroid"><img src="/photos/anubhav-garden.jpg" alt="Anubhav under a lamp in a garden"><figcaption class="mono">Him, off the clock</figcaption></figure>
       <p class="quote"><span class="dim">Walter asks before he acts.</span> So does Anubhav.</p>
     </div>
   </div>
@@ -443,8 +443,8 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
 <section>
   <p class="kicker mono">Off the clock</p>
   <div class="strip">
-    <figure class="polaroid"><img src="../photos/anubhav-river.jpg" alt="Anubhav on a rock by a river in the hills"><figcaption class="mono">Hills, river</figcaption></figure>
-    <figure class="polaroid"><img src="../photos/anubhav-dj.jpg" alt="Anubhav mixing on a DJ controller"><figcaption class="mono">On the decks</figcaption></figure>
+    <figure class="polaroid"><img src="/photos/anubhav-river.jpg" alt="Anubhav on a rock by a river in the hills"><figcaption class="mono">Hills, river</figcaption></figure>
+    <figure class="polaroid"><img src="/photos/anubhav-dj.jpg" alt="Anubhav mixing on a DJ controller"><figcaption class="mono">On the decks</figcaption></figure>
   </div>
 </section>
 
@@ -484,12 +484,12 @@ let spin=0;document.getElementById("plate").onclick=e=>{spin+=360;e.currentTarge
 
 // memory game
 const P=[
-  ["logos/walter.png","Plate8","Founder","30%","Less food waste","Plate8: food waste down 30% in 3 pilot kitchens."],
-  ["logos/gh-livekit.png","Walter","Voice agent","~3 s","Per answer","Walter: voice answers down from 7 s to about 3 s."],
-  ["../company/skyportal_ai_logo.jpeg","Skyportal","Engineer","$1.5M","GPU cloud ARR","Skyportal: $1.5M ARR, then acquired by GPUX."],
-  ["logos/oblivus.png","Oblivus","Infra","<15m","Deploys","Oblivus: deploys cut from hours to under 15 minutes."],
-  ["../company/open-science-labs-logo.png","Open Science Labs","Intern","18","PRs merged","Open Science Labs: 18 pull requests merged."],
-  ["logos/gh-dlang.png","DMD","Open source","1 bug","Compiler fixed","DMD: a ref that escaped through a closure, caught."]];
+  ["/draft/logos/walter.png","Plate8","Founder","30%","Less food waste","Plate8: food waste down 30% in 3 pilot kitchens."],
+  ["/draft/logos/gh-livekit.png","Walter","Voice agent","~3 s","Per answer","Walter: voice answers down from 7 s to about 3 s."],
+  ["/company/skyportal_ai_logo.jpeg","Skyportal","Engineer","$1.5M","GPU cloud ARR","Skyportal: $1.5M ARR, then acquired by GPUX."],
+  ["/draft/logos/oblivus.png","Oblivus","Infra","<15m","Deploys","Oblivus: deploys cut from hours to under 15 minutes."],
+  ["/company/open-science-labs-logo.png","Open Science Labs","Intern","18","PRs merged","Open Science Labs: 18 pull requests merged."],
+  ["/draft/logos/gh-dlang.png","DMD","Open source","1 bug","Compiler fixed","DMD: a ref that escaped through a closure, caught."]];
 const mem=document.getElementById("mem"),msg=document.getElementById("msg");
 let open=[],moves=0,pairs=0,lock=false;
 function deal(){
@@ -531,6 +531,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
-<script type="module" src="desk3d.js"></script>
+<script type="module" src="/draft/desk3d.js"></script>
 </body>
 </html>

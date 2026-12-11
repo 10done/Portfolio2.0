@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   serverExternalPackages: [],
 
 
+  // The static draft page is the home page.
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/draft/index.html" }] };
+  },
+
   async redirects() {
     return [
       {

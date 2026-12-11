@@ -115,7 +115,7 @@ function start() {
   // Framed photo on the left wall -> Me
   const frame = prop("Off the clock", "#me");
   box(0.04, 1.0, 0.8, mat("#fff"), -2.86, 1.85, -1.1, frame);
-  new THREE.TextureLoader().load("../photos/anubhav-river.jpg", (t) => {
+  new THREE.TextureLoader().load("/photos/anubhav-river.jpg", (t) => {
     t.colorSpace = THREE.SRGBColorSpace;
     face(0.68, 0.88, t, -2.835, 1.85, -1.1, frame).rotation.y = Math.PI / 2;
   });
@@ -162,7 +162,7 @@ function start() {
   const target = new THREE.Vector3(-0.35, 1.05, -1.1);
   let az = 0, el = Math.atan(1 / Math.SQRT2), dragAz = 0, dragging = false, lastX = 0, moved = 0;
   function size() {
-    const w = host.clientWidth, h = host.clientHeight, a = w / h, s = a < 1 ? 3.7 : 2.55;
+    const w = host.clientWidth, h = host.clientHeight, a = w / h, s = a < 1 ? 3.1 : 2.55;
     camera.left = -s * a; camera.right = s * a; camera.top = s; camera.bottom = -s; camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
