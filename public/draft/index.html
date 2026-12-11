@@ -200,7 +200,6 @@ section{padding:72px 0}
 .slot{border:1px dashed hsl(var(--mfg));aspect-ratio:16/9;display:grid;place-items:center;color:hsl(var(--mfg));text-align:center;padding:16px;line-height:1.8}
 .capbar{display:flex;justify-content:space-between;border:1px solid hsl(var(--border));border-top:0;padding:10px 16px;font-size:10px}
 .feature .polaroid{transform:rotate(4deg);max-width:220px;margin:0 auto}
-.quote{font-family:"Inter Tight";font-weight:300;font-size:20px;text-align:center;margin-top:28px;line-height:1.4}
 
 /* terminal */
 .term{border:1px solid hsl(var(--border));margin-top:40px;background:hsl(var(--card))}
@@ -465,7 +464,6 @@ footer{text-align:center;padding:24px 0 40px;font-size:10px;color:hsl(var(--mfg)
     </div>
     <div class="reveal">
       <figure class="polaroid"><img src="/photos/anubhav-garden.jpg" alt="Anubhav under a lamp in a garden"><figcaption class="mono">Him, off the clock</figcaption></figure>
-      <p class="quote"><span class="dim">Walter asks before he acts.</span> So does Anubhav.</p>
     </div>
   </div>
 </section>
@@ -576,7 +574,7 @@ document.getElementById("reset").onclick=deal;deal();
 document.querySelectorAll(".toggle").forEach(b=>b.onclick=()=>{const j=b.closest(".job");j.classList.toggle("open");b.textContent=j.classList.contains("open")?"× Less":"+ More"});
 
 // facts terminal
-const F=[["Natural habitat","A terminal. Usually three of them."],["Agent","Walter. Asks before he acts."],["Languages","Python, TypeScript, SQL, C++."],["Walter speaks","Hindi, Punjabi and English."],["College","IIT Jodhpur, CSE. Class of 2026."],["Based","Chandigarh, India."],["Compilers","Fixed a closure escape bug in the D compiler."],["Evals","Will not ship a prompt without one."],["Latency","Thinks 3 seconds is too slow. Working on it."],["Status","Founder of Plate8. Probably talking to Walter right now."]];
+const F=[["Natural habitat","A terminal. Usually three of them."],["Languages","Python, TypeScript, SQL, C++."],["College","IIT Jodhpur, CSE. Class of 2026."],["Based","Chandigarh, India."],["Evals","Will not ship a prompt without one."]];
 document.getElementById("facts").innerHTML=F.map(([k,v],i)=>`<li id="f${i}"><span>${String(i+1).padStart(2,"0")}</span><span>${k}</span><span>${v}</span></li>`).join("");
 document.getElementById("ask").oninput=e=>{const q=e.target.value.toLowerCase();F.forEach(([k],i)=>document.getElementById("f"+i).style.opacity=!q||k.toLowerCase().includes(q)?1:.25)};
 
